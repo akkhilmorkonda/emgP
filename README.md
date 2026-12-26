@@ -9,6 +9,7 @@ Bluetooth LE (nRF52832), and estimates reps left before failure on the chip.
 | `firmware/` | Zephyr / nRF Connect SDK firmware for the rev 1 board |
 | `firmware/lib/sigproc/` | Portable signal processing (filters, activation, rep detection, features, failure model). Also builds on a PC |
 | `firmware/tests/host/` | PC tests for the signal processing and the packet layouts |
+| `app/` | iPhone app: recorder, set labelling, live view. Its non-UI code builds and is tested on Linux or Mac |
 | `tools/` | Laptop recorder (`emg_logger.py`) and protocol decoders |
 | `docs/` | Bluetooth protocol, bring-up checklist, design notes |
 | `hardware/` | Netlist snapshot the firmware's pin map was taken from |
@@ -18,6 +19,8 @@ Bluetooth LE (nRF52832), and estimates reps left before failure on the chip.
 - Builds for the rev 1 board with nRF Connect SDK v3.4.3: 183 KB of the 217 KB image slot,
   58.7 KB of 64 KB RAM.
 - Signal-processing and packet-layout tests pass on a PC.
+- The iPhone app's protocol, recording and mock-patch code passes its tests; its screens and
+  Bluetooth layer have not been compiled for iOS yet (see `app/README.md`).
 - **Nothing here has run on the board yet.** The drivers are written from the datasheets and the
   netlist. Work through `docs/bring-up.md` when the boards arrive.
 
