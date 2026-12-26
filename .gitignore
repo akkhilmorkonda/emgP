@@ -1,0 +1,10 @@
+build/
+firmware/build/
+firmware/tests/host/build/
+firmware/tests/host/*.o
+firmware/tests/host/test_sigproc
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+*.csv.tmp

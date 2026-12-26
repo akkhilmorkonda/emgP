@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+CONFIG_ARM_MPU=y
+CONFIG_GPIO=y
+# No UART is routed on this board. Logs go out over SEGGER RTT (SWD).
+CONFIG_SERIAL=n

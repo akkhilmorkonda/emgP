@@ -1,0 +1,5 @@
+# Wireless EMG patch rev 1 (Raytac MDBT42Q-P512KV2, nRF52832-QFAA)
+# SPDX-License-Identifier: Apache-2.0
+
+config BOARD_EMG_PATCH
+	select SOC_NRF52832_QFAA

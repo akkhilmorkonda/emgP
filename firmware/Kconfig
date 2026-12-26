@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "EMG patch firmware"
+
+config EMG_TX_QUEUE_PACKETS
+	int "Bluetooth data packets queued before new ones are dropped"
+	default 16
+	help
+	  Each packet takes 209 bytes of RAM. Raw streaming produces about 60 packets a
+	  second, so 16 packets ride out a radio stall of roughly a quarter of a second.
+
+config EMG_PIPELINE_STACK_SIZE
+	int "Stack size of the sampling and signal-processing thread"
+	default 3072
+
+source "Kconfig.zephyr"

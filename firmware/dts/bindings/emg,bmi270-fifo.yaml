@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+description: Bosch BMI270 read through its FIFO by src/bmi270_fifo.c
+compatible: "emg,bmi270-fifo"
+include: spi-device.yaml

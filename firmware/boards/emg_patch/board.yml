@@ -1,0 +1,5 @@
+board:
+  name: emg_patch
+  full_name: Wireless EMG patch rev 1
+  socs:
+  - name: nrf52832

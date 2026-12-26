@@ -1,0 +1,46 @@
+Qty,Value,Footprint,References
+3,4.7uF 10V,Capacitor_SMD:C_0603_1608Metric,C1 C2 C22
+7,1uF,Capacitor_SMD:C_0402_1005Metric,C3 C4 C5 C6 C16 C17 C23
+4,10uF 6.3V,Capacitor_SMD:C_0603_1608Metric,C7 C10 C12 C14
+7,100nF,Capacitor_SMD:C_0402_1005Metric,C8 C11 C13 C15 C21 C26 C27
+2,4.7nF C0G,Capacitor_SMD:C_0402_1005Metric,C18 C19
+1,1.5nF C0G,Capacitor_SMD:C_0402_1005Metric,C20
+2,12pF C0G,Capacitor_SMD:C_0402_1005Metric,C24 C25
+1,LED green,LED_SMD:LED_0603_1608Metric,D1
+1,LED amber,LED_SMD:LED_0603_1608Metric,D2
+1,USB4125-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,J1
+1,JST-PH 2-pin for 120 mAh LiPo with protection,Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal,J2
+1,TC2030-NL,Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,J3
+1,E_P snap wire pad,TestPoint:TestPoint_Pad_2.0x2.0mm,J4
+1,E_N snap wire pad,TestPoint:TestPoint_Pad_2.0x2.0mm,J5
+1,E_REF snap wire pad,TestPoint:TestPoint_Pad_2.0x2.0mm,J6
+1,IN2P pad,TestPoint:TestPoint_Pad_2.0x2.0mm,J7
+1,IN2N pad,TestPoint:TestPoint_Pad_2.0x2.0mm,J8
+1,10uH 50mA,Inductor_SMD:L_0603_1608Metric,L1
+1,15nH,Inductor_SMD:L_0402_1005Metric,L2
+2,5.1k,Resistor_SMD:R_0402_1005Metric,R1 R2
+3,10k 1%,Resistor_SMD:R_0402_1005Metric,R3 R10 R11
+2,1k,Resistor_SMD:R_0402_1005Metric,R4 R20
+3,1M 1%,Resistor_SMD:R_0402_1005Metric,R5 R6 R12
+4,100k,Resistor_SMD:R_0402_1005Metric,R7 R8 R17 R18
+1,100k 1%,Resistor_SMD:R_0402_1005Metric,R13
+5,0R,Resistor_SMD:R_0402_1005Metric,R14 R30 R31 R32 R33
+2,10k,Resistor_SMD:R_0402_1005Metric,R15 R16
+1,PCM12SMTR,Button_Switch_SMD:SW_SPDT_PCM12,SW1
+1,ADS CLK,TestPoint:TestPoint_Pad_D1.0mm,TP1
+1,VSYS,TestPoint:TestPoint_Pad_D1.0mm,TP2
+1,3V0_D,TestPoint:TestPoint_Pad_D1.0mm,TP3
+1,3V0_A,TestPoint:TestPoint_Pad_D1.0mm,TP4
+1,VREFP,TestPoint:TestPoint_Pad_D1.0mm,TP5
+1,ADS_DRDY,TestPoint:TestPoint_Pad_D1.0mm,TP6
+1,ADS_SCLK,TestPoint:TestPoint_Pad_D1.0mm,TP7
+1,ADS_MISO,TestPoint:TestPoint_Pad_D1.0mm,TP8
+1,ADS_MOSI,TestPoint:TestPoint_Pad_D1.0mm,TP9
+1,GND,TestPoint:TestPoint_Pad_D1.0mm,TP10
+1,IMU_INT1,TestPoint:TestPoint_Pad_D1.0mm,TP11
+1,ADS1292IPBS,Package_QFP:TQFP-32_5x5mm_P0.5mm,U1
+1,MDBT42Q-512KV2,RF_Module:Raytac_MDBT42Q,U2
+1,BMI270,Package_LGA:Bosch_LGA-14_3x2.5mm_P0.5mm,U3
+2,TPS7A2030PDBVR,Package_TO_SOT_SMD:SOT-23-5,U4 U5
+1,MCP73831T-2ACI/OT,Package_TO_SOT_SMD:SOT-23-5,U6
+1,32.768kHz 9pF 3215,Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm,Y1
