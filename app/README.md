@@ -47,17 +47,18 @@ must match byte for byte). Without the tool they are skipped.
 
 ## Build the app on a Mac
 
-You need Xcode (from the App Store) and [Homebrew](https://brew.sh).
+You need Xcode 16 or later (from the App Store). The Xcode project is checked in, so nothing
+else has to be installed:
 
 ```
-brew install xcodegen
-cd app
-xcodegen
-open EMGPatch.xcodeproj
+git clone https://github.com/akkhilmorkonda/emgP.git
+open emgP/app/EMGPatch.xcodeproj
 ```
 
-Run `xcodegen` again after adding or removing source files. The project and `Info.plist` are
-generated, so change settings in `project.yml`.
+The project and `Info.plist` are generated from `project.yml` by
+[XcodeGen](https://github.com/yonaskolb/XcodeGen). After adding or removing source files, or to
+change a setting, edit `project.yml` and run `xcodegen` in `app/` (`brew install xcodegen`),
+then commit the result.
 
 ### In the simulator
 

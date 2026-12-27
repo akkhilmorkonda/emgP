@@ -1,3 +1,4 @@
-# Made by xcodegen
-*.xcodeproj/
-EMGPatch/Info.plist
+# Xcode's per-user files
+xcuserdata/
+*.xcuserstate
+DerivedData/
