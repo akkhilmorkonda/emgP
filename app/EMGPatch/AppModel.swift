@@ -45,10 +45,11 @@ final class AppModel {
         useMock = Self.demo ? true : defaults.object(forKey: Key.useMock) as? Bool ?? mockByDefault
         notch = defaults.object(forKey: Key.notch) as? Bool ?? true
         lowerFirst = defaults.bool(forKey: Key.lowerFirst)
-        recordRaw = defaults.object(forKey: Key.recordRaw) as? Bool ?? true
+        let raw = defaults.object(forKey: Key.recordRaw) as? Bool ?? true
+        recordRaw = raw
         autoConnect = defaults.bool(forKey: Key.autoConnect)
-        mode = recordRaw ? .training : .normal
         documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        mode = raw ? .training : .normal
         makeBridge()
         refreshRecordings()
         if Self.demo {
