@@ -7,6 +7,13 @@ on:
       - ".github/workflows/ios.yml"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: macos-latest
@@ -40,3 +47,37 @@ jobs:
         with:
           name: xcodebuild-log
           path: app/xcodebuild.log
+
+      # An unsigned build for a real iPhone. Sideloadly (or Xcode) signs it with your own
+      # Apple ID when it installs it.
+      - name: Build the app for iPhone
+        working-directory: app
+        run: |
+          set -o pipefail
+          xcodebuild -project EMGPatch.xcodeproj -scheme EMGPatch \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -configuration Release -derivedDataPath build-device \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > xcodebuild-device.log 2>&1 || status=$?
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" xcodebuild-device.log | sort -u | head -100
+          [ -z "$status" ] || exit $status
+          rm -rf Payload EMGPatch.ipa
+          mkdir Payload
+          cp -R build-device/Build/Products/Release-iphoneos/EMGPatch.app Payload/
+          zip -qry EMGPatch.ipa Payload
+          ls -la EMGPatch.ipa
+
+      - name: Publish the latest build
+        if: github.ref == 'refs/heads/main'
+        working-directory: app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Unsigned build of the iPhone app from commit ${GITHUB_SHA::7}. Install it with Sideloadly; see app/README.md."
+          if gh release view latest-build >/dev/null 2>&1; then
+            gh release upload latest-build EMGPatch.ipa --clobber
+            gh release edit latest-build --notes "$notes" --target "$GITHUB_SHA"
+          else
+            gh release create latest-build EMGPatch.ipa --prerelease \
+              --title "Latest iPhone app build" --notes "$notes" --target "$GITHUB_SHA"
+          fi
