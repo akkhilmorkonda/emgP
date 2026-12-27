@@ -36,12 +36,42 @@ final class AppModel {
         #else
         let mockByDefault = false
         #endif
-        useMock = defaults.object(forKey: Key.useMock) as? Bool ?? mockByDefault
+        useMock = Self.demo ? true : defaults.object(forKey: Key.useMock) as? Bool ?? mockByDefault
         notch = defaults.object(forKey: Key.notch) as? Bool ?? true
         lowerFirst = defaults.bool(forKey: Key.lowerFirst)
         documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         makeBridge()
         refreshRecordings()
+        if Self.demo { runDemo() }
+    }
+
+    // MARK: Demo run
+
+    /// Launched with `-uiDemo`, the app records one set from the mock patch by itself. The
+    /// cloud build uses this to take screenshots; it is not reachable from the screens.
+    static let demo = ProcessInfo.processInfo.arguments.contains("-uiDemo")
+
+    /// The tab to open on, from `-uiDemoTab <0-2>`.
+    static var initialTab: Int {
+        let arguments = ProcessInfo.processInfo.arguments
+        if let at = arguments.firstIndex(of: "-uiDemoTab"), at + 1 < arguments.count,
+           let tab = Int(arguments[at + 1]) {
+            return tab
+        }
+        return demo ? 1 : 0
+    }
+
+    private func runDemo() {
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1))
+            connect()
+            try? await Task.sleep(for: .seconds(2))
+            start()
+            try? await Task.sleep(for: .seconds(4))
+            beginSet()
+            try? await Task.sleep(for: .seconds(30))
+            endSet()
+        }
     }
 
     private func makeBridge() {

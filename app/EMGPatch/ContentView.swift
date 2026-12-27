@@ -4,16 +4,20 @@ import SwiftUI
 @MainActor
 struct ContentView: View {
     @Environment(AppModel.self) private var model
+    @State private var tab = AppModel.initialTab
 
     var body: some View {
         @Bindable var model = model
-        TabView {
+        TabView(selection: $tab) {
             ConnectView()
                 .tabItem { Label("Connect", systemImage: "dot.radiowaves.left.and.right") }
+                .tag(0)
             RecordView()
                 .tabItem { Label("Record", systemImage: "waveform.path.ecg") }
+                .tag(1)
             RecordingsView()
                 .tabItem { Label("Recordings", systemImage: "list.bullet") }
+                .tag(2)
         }
         // Here, so that it shows over whichever tab is open.
         .sheet(item: $model.labelRequest) { set in
