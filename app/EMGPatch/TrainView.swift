@@ -21,6 +21,14 @@ struct TrainView: View {
         }
         .toolbar(inWorkout ? .hidden : .visible, for: .tabBar)
         .sheet(isPresented: $showingDevice) { DeviceSheet() }
+        .onAppear {
+            // For screenshots of the set log: `-uiDemoSheet log`.
+            if AppModel.demoSheet == "log", model.labelRequest == nil {
+                model.labelRequest = SetReference(
+                    recording: model.documents.appendingPathComponent("demo"),
+                    number: 2, detectedReps: 8)
+            }
+        }
     }
 
     private var home: some View {

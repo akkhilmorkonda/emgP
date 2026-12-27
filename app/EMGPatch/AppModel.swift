@@ -101,7 +101,7 @@ final class AppModel {
                 saveLabel(label, for: set)
                 labelRequest = nil
             }
-            try? await Task.sleep(for: .seconds(6))
+            try? await Task.sleep(for: .seconds(14))
             stop()
         }
     }

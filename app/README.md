@@ -14,22 +14,26 @@ never been compiled for iOS or run on a phone, and nothing has talked to a real 
 
 ## Using it
 
-1. **Connect** tab: "Scan and connect". It shows battery, state and, while measuring, electrode
-   contact. Take the patch off the charger: it does not measure on USB power.
-2. **Record** tab: pick **Training** (saves raw EMG and IMU) or **Normal** (activation and reps
-   only), then **Start**. It takes about 2.5 s.
-3. **Start set**, lift, **End set**. A label sheet opens: exercise, load, reps (filled in from
-   the patch's count), reached failure, your own guess of reps left, notes. Exercise, load and
-   unit carry over from the last set.
-4. **Recordings** tab: look at sets, edit labels, share the folder or CSV files as a zip,
-   delete. Recordings are also in the Files app under On My iPhone > EMG Patch.
+1. **Train** tab: tap **Connect patch**. The chip at the top right shows the patch and its
+   battery; tap it for the connection, electrode contact and settings. Take the patch off the
+   charger: it does not measure on USB power. With no patch, switch on **Demo mode** there.
+2. **Start workout**. It takes about 2.5 s for the patch to wake.
+3. **Start set**, lift, **End set**. The ring fills with how hard the muscle is working, with
+   the rep count inside it; between sets it shows a rest timer. After each set a log opens:
+   reps (filled in from the patch's count), weight, whether you hit failure, and how many more
+   you could have done. Exercise, weight and unit carry over from the last set.
+4. **Finish** ends the workout.
+5. **History** tab: your workouts as cards. Open one to edit a set, share the CSV files or the
+   raw recording as a zip, or delete it. Recordings are also in the Files app under On My
+   iPhone > EMG Patch.
 
 Recording continues with the screen locked. Swiping the app away stops it. If the connection
 drops, the patch stops measuring: the recording is closed and kept, the app reconnects by
-itself, and you press **Start** again.
+itself, and you start a new workout.
 
-"Reps start with lowering" (Connect tab) is off by default, as in the firmware. A leg press
-that starts with the legs extended lowers first, so turn it on for that.
+"Reps start by lowering" (patch settings) is off by default, as in the firmware. A leg press
+that starts with the legs extended lowers first, so turn it on for that. "Save raw sensor data"
+(Advanced) is on by default; it is what the reps-left model is trained from.
 
 ## Test the package
 
@@ -87,8 +91,8 @@ then commit the result.
 ### In the simulator
 
 Pick an iPhone simulator at the top of the Xcode window and press Run (⌘R). The simulator has
-no Bluetooth, so **Use mock patch** is on by default there. Connect, start, and press
-**Start set**: the mock lifts 10 reps that slow down to failure in about 35 s.
+no Bluetooth, so **Demo mode** is on by default there. Press **Start workout**, then
+**Start set**: the demo patch lifts 10 reps that slow down to failure in about 35 s.
 
 ### On your iPhone, with a free Apple ID
 

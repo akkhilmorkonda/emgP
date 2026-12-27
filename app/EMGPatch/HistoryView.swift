@@ -99,7 +99,7 @@ struct WorkoutCard: View {
                     StatTile(label: "Time", value: duration)
                 }
             }
-            if !summary.bars.isEmpty {
+            if summary.bars.count > 1 {
                 SetBars(bars: summary.bars)
             }
         }
@@ -295,8 +295,8 @@ struct WorkoutDetailView: View {
         var parts: [String] = []
         if let label = set.label {
             parts.append(label.exercise)
-            if let guess = label.repsLeftGuess {
-                parts.append(guess == 0 ? "nothing left" : "\(guess) left in the tank")
+            if let guess = label.repsLeftGuess, guess > 0, !label.reachedFailure {
+                parts.append("\(guess) left in the tank")
             }
         } else {
             parts.append("Tap to log weight")

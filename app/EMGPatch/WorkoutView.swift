@@ -134,17 +134,14 @@ struct WorkoutView: View {
                 .stroke(Theme.card, lineWidth: 22)
             Circle()
                 .trim(from: 0, to: isMeasuring ? max(0.02, effort) : 0)
-                .stroke(
-                    AngularGradient(colors: [Theme.accent.opacity(0.55), Theme.accent],
-                                    center: .center, startAngle: .degrees(0),
-                                    endAngle: .degrees(360)),
-                    style: StrokeStyle(lineWidth: 22, lineCap: .round))
+                .stroke(Theme.accent, style: StrokeStyle(lineWidth: 22, lineCap: .round))
                 .rotationEffect(.degrees(-90))
+                .shadow(color: Theme.accent.opacity(0.45), radius: 10)
                 .animation(.easeOut(duration: 0.15), value: effort)
             ringCenter
         }
-        .frame(width: 250, height: 250)
-        .padding(.vertical, 6)
+        .frame(width: 216, height: 216)
+        .padding(.vertical, 14)
     }
 
     @ViewBuilder private var ringCenter: some View {
@@ -156,7 +153,7 @@ struct WorkoutView: View {
         } else if snapshot.inSet {
             VStack(spacing: 0) {
                 Text("\(snapshot.repCount)")
-                    .font(Theme.number(104))
+                    .font(Theme.number(92))
                     .monospacedDigit()
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
@@ -231,7 +228,7 @@ struct WorkoutView: View {
             .chartYScale(domain: 0...max(peak * 1.1, 150))
             .chartXAxis(.hidden)
             .chartYAxis(.hidden)
-            .frame(height: 96)
+            .frame(height: 76)
         }
         .card(padding: 16)
     }
