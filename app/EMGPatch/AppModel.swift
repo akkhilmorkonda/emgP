@@ -12,6 +12,10 @@ final class AppModel {
     var labelRequest: SetReference?
     private(set) var useMock: Bool
     var mode: MeasureMode = .training
+    /// Keep the raw sensor streams, for training the reps-left model.
+    private(set) var recordRaw: Bool
+    /// The user connected a patch before, so look for it again at launch.
+    private(set) var autoConnect: Bool
     private(set) var notch: Bool
     private(set) var lowerFirst: Bool
 
@@ -27,6 +31,8 @@ final class AppModel {
         static let exercise = "lastExercise"
         static let load = "lastLoad"
         static let loadUnit = "lastLoadUnit"
+        static let recordRaw = "recordRaw"
+        static let autoConnect = "autoConnect"
     }
 
     init() {
@@ -39,10 +45,17 @@ final class AppModel {
         useMock = Self.demo ? true : defaults.object(forKey: Key.useMock) as? Bool ?? mockByDefault
         notch = defaults.object(forKey: Key.notch) as? Bool ?? true
         lowerFirst = defaults.bool(forKey: Key.lowerFirst)
+        recordRaw = defaults.object(forKey: Key.recordRaw) as? Bool ?? true
+        autoConnect = defaults.bool(forKey: Key.autoConnect)
+        mode = recordRaw ? .training : .normal
         documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         makeBridge()
         refreshRecordings()
-        if Self.demo { runDemo() }
+        if Self.demo {
+            runDemo()
+        } else if (useMock || autoConnect) && !Self.demoDisconnected {
+            bridge?.perform { $0.connect() }
+        }
     }
 
     // MARK: Demo run
@@ -51,26 +64,44 @@ final class AppModel {
     /// cloud build uses this to take screenshots; it is not reachable from the screens.
     static let demo = ProcessInfo.processInfo.arguments.contains("-uiDemo")
 
-    /// The tab to open on, from `-uiDemoTab <0-2>`.
-    static var initialTab: Int {
+    private static func argument(after flag: String) -> String? {
         let arguments = ProcessInfo.processInfo.arguments
-        if let at = arguments.firstIndex(of: "-uiDemoTab"), at + 1 < arguments.count,
-           let tab = Int(arguments[at + 1]) {
-            return tab
+        guard let at = arguments.firstIndex(of: flag), at + 1 < arguments.count else {
+            return nil
         }
-        return demo ? 1 : 0
+        return arguments[at + 1]
     }
+
+    /// The tab to open on, from `-uiDemoTab <0-1>`.
+    static var initialTab: Int { Int(argument(after: "-uiDemoTab") ?? "") ?? 0 }
+    /// `-uiDemoSheet device` opens the patch sheet at launch.
+    static var demoSheet: String? { argument(after: "-uiDemoSheet") }
+    /// `-uiDemoOpenFirst` opens the newest workout in History.
+    static let demoOpenFirst = ProcessInfo.processInfo.arguments.contains("-uiDemoOpenFirst")
+    /// `-uiDemoDisconnected` shows the app with no patch connected.
+    static let demoDisconnected = ProcessInfo.processInfo.arguments.contains("-uiDemoDisconnected")
 
     private func runDemo() {
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(1))
             connect()
-            try? await Task.sleep(for: .seconds(2))
+            try? await Task.sleep(for: .seconds(6))
             start()
             try? await Task.sleep(for: .seconds(4))
             beginSet()
-            try? await Task.sleep(for: .seconds(30))
+            try? await Task.sleep(for: .seconds(34))
             endSet()
+            try? await Task.sleep(for: .seconds(10))
+            if let set = labelRequest {
+                var label = draftLabel(for: set)
+                label.load = 270
+                label.reachedFailure = true
+                label.repsLeftGuess = 0
+                saveLabel(label, for: set)
+                labelRequest = nil
+            }
+            try? await Task.sleep(for: .seconds(6))
+            stop()
         }
     }
 
@@ -106,10 +137,27 @@ final class AppModel {
         bridge?.shutDown()
         snapshot = SessionSnapshot()
         makeBridge()
+        // Demo mode needs no pairing: it is ready as soon as it is switched on.
+        if on { bridge?.perform { $0.connect() } }
     }
 
-    func connect() { bridge?.perform { $0.connect() } }
-    func disconnect() { bridge?.perform { $0.disconnect() } }
+    func connect() {
+        autoConnect = true
+        UserDefaults.standard.set(true, forKey: Key.autoConnect)
+        bridge?.perform { $0.connect() }
+    }
+
+    func disconnect() {
+        autoConnect = false
+        UserDefaults.standard.set(false, forKey: Key.autoConnect)
+        bridge?.perform { $0.disconnect() }
+    }
+
+    func setRecordRaw(_ on: Bool) {
+        recordRaw = on
+        UserDefaults.standard.set(on, forKey: Key.recordRaw)
+        mode = on ? .training : .normal
+    }
 
     func setNotch(_ on: Bool) {
         notch = on
@@ -139,6 +187,20 @@ final class AppModel {
 
     func refreshRecordings() {
         recordings = store.list()
+    }
+
+    /// Totals over the last seven days.
+    var week: (workouts: Int, sets: Int, reps: Int) {
+        let since = Date().addingTimeInterval(-7 * 24 * 3600)
+        var totals = (workouts: 0, sets: 0, reps: 0)
+        for recording in recordings where recording.meta.startTime >= since {
+            let summary = WorkoutSummary(recording.meta)
+            guard summary.sets > 0 else { continue }
+            totals.workouts += 1
+            totals.sets += summary.sets
+            totals.reps += summary.reps
+        }
+        return totals
     }
 
     /// True for the folder the session is writing now.
