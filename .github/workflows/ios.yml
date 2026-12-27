@@ -1,0 +1,42 @@
+name: iOS app
+
+on:
+  push:
+    paths:
+      - "app/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: |
+          xcodebuild -version
+          sw_vers
+
+      - name: Package tests
+        working-directory: app/EMGPatchKit
+        run: swift test 2>&1 | tail -40
+
+      - name: Build the app for the simulator
+        working-directory: app
+        run: |
+          set -o pipefail
+          xcodebuild -project EMGPatch.xcodeproj -scheme EMGPatch \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build > xcodebuild.log 2>&1 || status=$?
+          grep -E "error:|warning: |BUILD (SUCCEEDED|FAILED)" xcodebuild.log | sort -u | head -200
+          exit ${status:-0}
+
+      - name: Keep the build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: app/xcodebuild.log

@@ -14,6 +14,8 @@ targets:
       - path: EMGPatch
     dependencies:
       - package: EMGPatchKit
+    # A shared scheme, so `xcodebuild -scheme EMGPatch` works on a fresh checkout.
+    scheme: {}
     info:
       path: EMGPatch/Info.plist
       properties:
