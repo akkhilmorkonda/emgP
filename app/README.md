@@ -45,6 +45,30 @@ firmware's C packet layouts and model loader, `tools/emgproto.py`, and
 `tools/emg_logger.py` (run on the same packets, with a stand-in for `bleak`; the CSV files
 must match byte for byte). Without the tool they are skipped.
 
+## Install on your iPhone without a Mac
+
+Every push to `main` is built on one of GitHub's Macs (`.github/workflows/ios.yml`). The
+result is published as an unsigned app file:
+
+    https://github.com/akkhilmorkonda/emgP/releases/download/latest-build/EMGPatch.ipa
+
+[Sideloadly](https://sideloadly.org) signs that file with your Apple ID and installs it from a
+Windows PC. It is a third-party tool, and it asks for an Apple ID: its own site suggests using
+a separate one made for this.
+
+1. On Windows, install iTunes and iCloud **from apple.com**, not the Microsoft Store, then
+   restart. Install Sideloadly.
+2. Plug the iPhone in with a cable, unlock it, and tap **Trust**.
+3. Download `EMGPatch.ipa` from the link above and drag it onto Sideloadly. Enter the Apple ID,
+   leave automatic refresh on, and press Start.
+4. On the iPhone: Settings > General > **VPN & Device Management** > trust your Apple ID, and
+   Settings > Privacy & Security > **Developer Mode** > on (the phone restarts).
+5. Open EMG Patch and allow Bluetooth.
+
+With a free Apple ID the app stops opening after 7 days. Sideloadly re-signs it by itself when
+the PC is on and the phone is on the same Wi-Fi or plugged in; otherwise repeat step 3. Your
+recordings are kept. To update to a newer build, repeat step 3 with the new file.
+
 ## Build the app on a Mac
 
 You need Xcode 16 or later (from the App Store). The Xcode project is checked in, so nothing
